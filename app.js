@@ -1,22 +1,28 @@
+// Firebase v9+ modular import
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js";
+import { getDatabase, ref, set, push, onValue } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-database.js";
+
 // Firebase Config
 const firebaseConfig = {
-    apiKey: "AIzaSyCzVI0FGzRpNNcl823G2GUwweQf2NA_SJw",
-    authDomain: "marks-25285.firebaseapp.com",
-    databaseURL: "https://marks-25285-default-rtdb.firebaseio.com/",
-    projectId: "marks-25285",
-    storageBucket: "marks-25285.firebasestorage.app",
-    messagingSenderId: "464188238169",
-    appId: "1:464188238169:web:17eee96567afeeffc58448"
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_AUTH_DOMAIN",
+    databaseURL: "YOUR_DATABASE_URL",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_STORAGE_BUCKET",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId: "YOUR_APP_ID"
 };
 
 // Initialize Firebase
-const app = firebase.initializeApp(firebaseConfig);
-const db = firebase.database();
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
 
 const form = document.getElementById('marksForm');
 const message = document.getElementById('message');
+const studentsTable = document.querySelector("#studentsTable tbody");
 
-form.addEventListener('submit', (e) => {
+// Save Form Data
+form.addEventListener('submit', (e)=>{
     e.preventDefault();
 
     const studentData = {
@@ -33,14 +39,33 @@ form.addEventListener('submit', (e) => {
         ]
     };
 
-    const newStudentKey = db.ref().child('students').push().key;
+    const newStudentKey = push(ref(db, 'students')).key;
 
-    db.ref('students/' + newStudentKey).set(studentData)
-    .then(() => {
+    set(ref(db, 'students/' + newStudentKey), studentData)
+    .then(()=>{
         message.innerText = "දත්ත සාර්ථකව සුරක්ෂිතයි!";
         form.reset();
     })
-    .catch((error) => {
-        message.innerText = "දෝෂයක්: " + error.message;
+    .catch(err=>{
+        message.innerText = "දෝෂයක්: "+err.message;
+    });
+});
+
+// Display Data
+const studentsRef = ref(db, 'students');
+onValue(studentsRef, (snapshot)=>{
+    studentsTable.innerHTML = "";
+    snapshot.forEach(childSnapshot=>{
+        const data = childSnapshot.val();
+        const row = `<tr>
+            <td>${data.name}</td>
+            <td>${data.buddhagama[0]}</td>
+            <td>${data.buddhagama[1]}</td>
+            <td>${data.buddhagama[2]}</td>
+            <td>${data.sinhala[0]}</td>
+            <td>${data.sinhala[1]}</td>
+            <td>${data.sinhala[2]}</td>
+        </tr>`;
+        studentsTable.innerHTML += row;
     });
 });
