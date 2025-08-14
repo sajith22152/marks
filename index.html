@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Marks Entry</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <h1>ලමයින්ගේ ලකුණු ඇතුල් කිරීම</h1>
+
+    <form id="marksForm" class="marks-form">
+        <input type="text" id="studentName" placeholder="නම" required>
+
+        <div class="subject-group">
+            <h3>බුද්ධාගම</h3>
+            <input type="number" id="buddhagama1" placeholder="Exam 1" required>
+            <input type="number" id="buddhagama2" placeholder="Exam 2" required>
+            <input type="number" id="buddhagama3" placeholder="Exam 3" required>
+        </div>
+
+        <div class="subject-group">
+            <h3>සිංහල</h3>
+            <input type="number" id="sinhala1" placeholder="Exam 1" required>
+            <input type="number" id="sinhala2" placeholder="Exam 2" required>
+            <input type="number" id="sinhala3" placeholder="Exam 3" required>
+        </div>
+
+        <!-- මෙහෙමම වෙනත් subjects ඇතුල් කරන්න -->
+
+        <button type="submit" class="btn">Save Marks</button>
+    </form>
+
+    <div id="message" class="message"></div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
